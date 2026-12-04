@@ -361,7 +361,7 @@ export default function CheckoutPage() {
                   type="submit"
                   form="checkout-form"
                   disabled={isProcessing}
-                  className="w-full py-4 rounded-lg bg-(--color-ink) text-(--color-cream) text-sm uppercase tracking-[0.14em] font-semibold hover:bg-(--color-espresso) active:scale-[0.99] shadow-[0_10px_24px_-10px_rgba(43,32,18,0.55)] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                  className="self-center px-10 py-4 rounded-lg bg-(--color-ink) text-(--color-cream) text-sm uppercase tracking-[0.14em] font-semibold hover:bg-(--color-espresso) active:scale-[0.99] shadow-[0_10px_24px_-10px_rgba(43,32,18,0.55)] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   <Lock size={15} />
                   {isProcessing ? "Processing…" : `Pay ₹${total.toFixed(2)}`}
