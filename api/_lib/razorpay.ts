@@ -11,9 +11,13 @@ export const CURRENCY = "INR";
 const MAX_QUANTITY_PER_ITEM = 50;
 const MAX_LINE_ITEMS = 100;
 
-/** Same rule as the checkout page: free delivery above ₹4000, else ₹250. */
+/** Must match FREE_DELIVERY_THRESHOLD on the checkout page. */
+export const FREE_DELIVERY_THRESHOLD = 2000;
+export const DELIVERY_FEE = 250;
+
+/** Free delivery from ₹2000, else ₹250. */
 export function deliveryFeeFor(subtotal: number): number {
-  return subtotal > 4000 ? 0 : 250;
+  return subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
 }
 
 export interface RazorpayKeys {
@@ -31,7 +35,17 @@ export function getKeys(): RazorpayKeys | null {
 
 export class BadRequestError extends Error {}
 
+export interface PricedLine {
+  id: string;
+  name: string;
+  price: number;
+  calories: number;
+  image: string;
+  quantity: number;
+}
+
 export interface PricedCart {
+  lines: PricedLine[];
   subtotal: number;
   deliveryFee: number;
   total: number;
@@ -53,6 +67,7 @@ export function priceCart(body: unknown): PricedCart {
   }
 
   let subtotal = 0;
+  const lines: PricedLine[] = [];
   const seen = new Set<string>();
   for (const raw of items) {
     const id = (raw as { id?: unknown })?.id;
@@ -70,12 +85,14 @@ export function priceCart(body: unknown): PricedCart {
     ) {
       throw new BadRequestError("Invalid quantity in cart.");
     }
-    subtotal += PRODUCTS_BY_ID.get(id)!.price * quantity;
+    const p = PRODUCTS_BY_ID.get(id)!;
+    subtotal += p.price * quantity;
+    lines.push({ id, name: p.name, price: p.price, calories: p.calories, image: p.image, quantity });
   }
 
   const deliveryFee = deliveryFeeFor(subtotal);
   const total = subtotal + deliveryFee;
-  return { subtotal, deliveryFee, total, amountPaise: Math.round(total * 100) };
+  return { lines, subtotal, deliveryFee, total, amountPaise: Math.round(total * 100) };
 }
 
 export interface RazorpayOrder {
@@ -84,22 +101,32 @@ export interface RazorpayOrder {
   currency: string;
 }
 
-/** Creates an order via POST https://api.razorpay.com/v1/orders. */
+function basicAuth(keys: RazorpayKeys): string {
+  return "Basic " + Buffer.from(`${keys.keyId}:${keys.keySecret}`).toString("base64");
+}
+
+/**
+ * Creates an order via POST https://api.razorpay.com/v1/orders.
+ * `notes` (max 15 keys, 256 chars each) show up on the order in Razorpay's
+ * dashboard, so delivery details are visible there too.
+ */
 export async function createOrder(
   keys: RazorpayKeys,
   amountPaise: number,
+  receipt: string,
+  notes: Record<string, string> = {},
 ): Promise<RazorpayOrder> {
-  const auth = Buffer.from(`${keys.keyId}:${keys.keySecret}`).toString("base64");
   const res = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",
     headers: {
-      Authorization: `Basic ${auth}`,
+      Authorization: basicAuth(keys),
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
       amount: amountPaise,
       currency: CURRENCY,
-      receipt: `calora_${Date.now()}`,
+      receipt,
+      notes: Object.fromEntries(Object.entries(notes).map(([k, v]) => [k, v.slice(0, 250)])),
     }),
   });
   if (!res.ok) {
@@ -110,6 +137,35 @@ export async function createOrder(
   }
   const order = (await res.json()) as RazorpayOrder;
   return { id: order.id, amount: order.amount, currency: order.currency };
+}
+
+/**
+ * Returns the id of a captured (or authorized) payment on a Razorpay order, or
+ * null. Used to recover orders whose browser closed before verification.
+ */
+export async function findSuccessfulPayment(
+  keys: RazorpayKeys,
+  razorpayOrderId: string,
+): Promise<string | null> {
+  const res = await fetch(
+    `https://api.razorpay.com/v1/orders/${encodeURIComponent(razorpayOrderId)}/payments`,
+    { headers: { Authorization: basicAuth(keys) } },
+  );
+  if (!res.ok) {
+    console.error(`Razorpay payments lookup failed: ${res.status}`);
+    return null;
+  }
+  const body = (await res.json()) as { items?: { id: string; status: string }[] };
+  const ok = body.items?.find((p) => p.status === "captured" || p.status === "authorized");
+  return ok?.id ?? null;
+}
+
+/** Checks a webhook's X-Razorpay-Signature: HMAC-SHA256(raw body, webhook secret). */
+export function verifyWebhookSignature(secret: string, rawBody: string, signature: string): boolean {
+  const expected = createHmac("sha256", secret).update(rawBody).digest("hex");
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(signature, "utf8");
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 /**

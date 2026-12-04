@@ -5,21 +5,22 @@ import react from '@vitejs/plugin-react'
 
 /**
  * Dev-only: `vite dev` does not serve the Vercel functions in /api, so route
- * /api/razorpay/* to those handlers here. Production uses Vercel's own routing.
+ * /api/* to those handlers here. Production uses Vercel's own routing.
  */
 function devApiRoutes(): Plugin {
   const routes: Record<string, string> = {
-    '/api/razorpay/order': '/api/razorpay/order.ts',
-    '/api/razorpay/verify': '/api/razorpay/verify.ts',
+    '/api/orders': '/api/orders/index.ts',
+    '/api/orders/verify': '/api/orders/verify.ts',
+    '/api/razorpay/webhook': '/api/razorpay/webhook.ts',
   }
   return {
     name: 'calora-dev-api',
     apply: 'serve',
     configureServer(server) {
-      // Load server-only vars (no VITE_ prefix) such as RAZORPAY_KEY_SECRET.
+      // Load server-only vars (no VITE_ prefix) such as RAZORPAY_KEY_SECRET and DATABASE_URL.
       // They go into this Node process only, never into the client bundle.
       const env = loadEnv(server.config.mode, process.cwd(), '')
-      for (const key of ['RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET']) {
+      for (const key of ['RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'RAZORPAY_WEBHOOK_SECRET', 'DATABASE_URL']) {
         if (env[key] && !process.env[key]) process.env[key] = env[key]
       }
 

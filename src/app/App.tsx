@@ -8,6 +8,8 @@ import DonutSections from "./components/DonutSections";
 import CheckoutPage from "./checkout/page";
 import ShopPage from "./shop/page";
 import AboutPage from "./about/page";
+import OrdersPage from "./orders/page";
+import OrderDetailPage from "./orders/detail";
 import SubscriptionModal from "./components/SubscriptionModal"; // Import here
 import { useEffect } from "react";
 
@@ -63,6 +65,8 @@ export default function App() {
             <Route path="/shop" element={<ShopPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
+            <Route path="/orders/:id" element={<OrderDetailPage />} />
           </Routes>
           <SubscriptionModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
           <Toaster position="bottom-right" theme="light" closeButton richColors />

@@ -1,6 +1,8 @@
 // Client side of the Razorpay checkout. Card/UPI details are entered inside
 // Razorpay's own popup, so they never touch Calora's code (keeps us out of PCI scope).
 
+import { getCustomerId } from "./orders";
+
 const CHECKOUT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
 
 interface RazorpaySuccess {
@@ -42,41 +44,52 @@ function loadCheckoutScript(): Promise<void> {
 }
 
 export type PaymentOutcome =
-  | { status: "paid"; paymentId: string }
-  | { status: "demo" }
+  | { status: "paid"; orderId: string; paymentId: string }
+  | { status: "demo"; orderId: string | null }
   | { status: "dismissed" }
   | { status: "failed"; message: string };
 
+export interface CustomerDetails {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  city: string;
+  pin: string;
+}
+
 export interface PayOptions {
   items: { id: string; quantity: number }[];
-  customerName: string;
+  customer: CustomerDetails;
+  frequency: "once" | "weekly";
 }
 
 /**
- * Creates a server-side order, opens Razorpay, and verifies the signature.
- * Resolves `{status:"demo"}` when the server has no Razorpay keys configured.
+ * Saves the order on the server, opens Razorpay, and verifies the signature.
+ * Resolves `{status:"demo"}` when the server has no Razorpay keys configured
+ * (the order is still recorded, marked as a demo, and nothing is charged).
  */
-export async function payWithRazorpay({ items, customerName }: PayOptions): Promise<PaymentOutcome> {
-  const orderRes = await fetch("/api/razorpay/order", {
+export async function payWithRazorpay({ items, customer, frequency }: PayOptions): Promise<PaymentOutcome> {
+  const orderRes = await fetch("/api/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ items }),
+    body: JSON.stringify({ customerId: getCustomerId(), items, customer, frequency }),
   }).catch(() => null);
 
   if (!orderRes) return { status: "failed", message: "Network error. Please try again." };
 
   const orderBody = await orderRes.json().catch(() => ({}));
-  if (orderRes.status === 503 && orderBody?.error === "payments_not_configured") {
-    return { status: "demo" };
-  }
   if (!orderRes.ok) {
     return {
       status: "failed",
       message: orderBody?.message ?? "Could not start payment. Please try again.",
     };
   }
+  if (orderBody.demo) return { status: "demo", orderId: orderBody.orderId };
 
-  const { orderId, amount, currency, keyId } = orderBody as {
+  const caloraOrderId: string = orderBody.orderId;
+  const { orderId, amount, currency, keyId } = orderBody.razorpay as {
     orderId: string;
     amount: number;
     currency: string;
@@ -106,13 +119,19 @@ export async function payWithRazorpay({ items, customerName }: PayOptions): Prom
       amount,
       currency,
       name: "Calora",
-      description: "Guilt-free treats order",
-      prefill: { name: customerName },
+      description: `Order ${caloraOrderId}`,
+      // Saves the shopper typing these again in Razorpay's window.
+      prefill: {
+        name: `${customer.firstName} ${customer.lastName}`.trim(),
+        email: customer.email,
+        contact: `+91${customer.phone}`,
+      },
+      notes: { calora_order: caloraOrderId },
       theme: { color: "#1a1a1a" },
       handler: async (resp: RazorpaySuccess) => {
         verifying = true;
         try {
-          const v = await fetch("/api/razorpay/verify", {
+          const v = await fetch("/api/orders/verify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(resp),
@@ -120,16 +139,17 @@ export async function payWithRazorpay({ items, customerName }: PayOptions): Prom
           const body = await v.json().catch(() => ({}));
           settle(
             v.ok && body?.verified === true
-              ? { status: "paid", paymentId: resp.razorpay_payment_id }
+              ? { status: "paid", orderId: caloraOrderId, paymentId: resp.razorpay_payment_id }
               : {
                   status: "failed",
-                  message: "We couldn't verify your payment. If you were charged, contact us with payment ID " + resp.razorpay_payment_id + ".",
+                  message: "We couldn't verify your payment. If you were charged, it will show in My Orders shortly, or contact us with payment ID " + resp.razorpay_payment_id + ".",
                 },
           );
         } catch {
+          // Network dropped after paying: the server recovers it from Razorpay later.
           settle({
             status: "failed",
-            message: "Payment verification failed. Payment ID: " + resp.razorpay_payment_id + ".",
+            message: "Connection lost while confirming. If you were charged, your order will appear in My Orders. Payment ID: " + resp.razorpay_payment_id + ".",
           });
         }
       },
