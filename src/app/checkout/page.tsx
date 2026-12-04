@@ -267,21 +267,22 @@ export default function CheckoutPage() {
                 aria-labelledby="payment-heading"
               >
                 <div className="p-6 sm:p-8 flex flex-col gap-6">
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-3">
                     <span
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="w-7 h-7 rounded-full bg-(--color-gold) text-(--color-espresso) flex items-center justify-center text-xs font-semibold"
+                      className="w-7 h-7 shrink-0 rounded-full bg-(--color-gold) text-(--color-espresso) flex items-center justify-center text-xs font-semibold"
                     >
                       3
                     </span>
                     <h2 id="payment-heading" style={{ fontFamily: "var(--font-display)" }} className="text-2xl font-light">
                       Payment
                     </h2>
-                    <span className="ml-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/15">
-                      <span style={{ fontFamily: "var(--font-sans)" }} className="text-[10px] uppercase tracking-[0.12em] text-white/60">
+                    {/* Stacks label over wordmark on phones so the heading row stays one line */}
+                    <span className="ml-auto shrink-0 inline-flex flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.07] ring-1 ring-white/10">
+                      <span style={{ fontFamily: "var(--font-sans)" }} className="text-[8.5px] leading-none uppercase tracking-[0.14em] text-white/55">
                         Powered by
                       </span>
-                      <RazorpayWordmark tone="light" />
+                      <RazorpayWordmark tone="light" size="sm" />
                     </span>
                   </div>
 
