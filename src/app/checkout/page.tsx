@@ -365,11 +365,6 @@ export default function CheckoutPage() {
                   <Lock size={15} />
                   {isProcessing ? "Processing…" : `Pay ₹${total.toFixed(2)}`}
                 </button>
-
-                <div className="flex flex-col items-center gap-2.5 pt-1">
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-(--color-taupe)">We accept</span>
-                  <PaymentMethodChips size="sm" />
-                </div>
               </div>
             </div>
           </div>

@@ -71,8 +71,8 @@ function UpiBadge() {
 }
 
 /** Row of accepted payment methods, UPI apps first (most used in India). */
-export function PaymentMethodChips({ size = "md" }: { size?: "sm" | "md" }) {
-  const s = size === "sm" ? 16 : 20;
+export function PaymentMethodChips() {
+  const s = 20;
   return (
     <ul className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
       <Chip label="UPI"><UpiBadge /></Chip>
