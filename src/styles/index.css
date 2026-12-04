@@ -27,3 +27,15 @@
 .product-card:hover {
   box-shadow: var(--shadow-lg) !important;
 }
+
+/* Free-delivery unlock: a light sweep across the progress bar. */
+@keyframes calora-shimmer {
+  from { background-position: -150% 0; }
+  to   { background-position: 250% 0; }
+}
+.calora-shimmer {
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+  background-size: 60% 100%;
+  background-repeat: no-repeat;
+  animation: calora-shimmer 1.1s ease-out 0.35s 2;
+}

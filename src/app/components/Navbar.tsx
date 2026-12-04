@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ShoppingBag, Menu } from "lucide-react";
+import { ShoppingBag, Menu, Package } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { useCart } from "../context/CartContext";
@@ -106,6 +106,9 @@ export default function Navbar() {
 
           {/* Actions — right column */}
           <div className="flex items-center gap-4 md:justify-self-end">
+            <Link to="/orders" className="p-2" aria-label="My orders" title="My orders">
+              <Package size={20} style={{ color: "var(--color-ink)" }} />
+            </Link>
             <Link to="/checkout" className="relative p-2" aria-label="Shopping cart">
               <ShoppingBag size={20} style={{ color: "var(--color-ink)" }} />
               <AnimatePresence>
