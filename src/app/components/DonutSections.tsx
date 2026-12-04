@@ -1073,7 +1073,7 @@ export default function DonutSections({
                   <Link
                     to="/"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Home
                   </Link>
@@ -1082,7 +1082,7 @@ export default function DonutSections({
                   <Link
                     to="/shop"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Shop
                   </Link>
@@ -1091,7 +1091,7 @@ export default function DonutSections({
                   <Link
                     to="/about"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     About
                   </Link>
@@ -1100,7 +1100,7 @@ export default function DonutSections({
                   <a
                     href="#subscription"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Subscription
                   </a>
@@ -1127,7 +1127,7 @@ export default function DonutSections({
                   <a
                     href="#"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Contact
                   </a>
@@ -1136,7 +1136,7 @@ export default function DonutSections({
                   <a
                     href="#"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     FAQ
                   </a>
@@ -1145,7 +1145,7 @@ export default function DonutSections({
                   <a
                     href="#"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Delivery Info
                   </a>
@@ -1174,7 +1174,7 @@ export default function DonutSections({
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Instagram
                   </a>
@@ -1185,7 +1185,7 @@ export default function DonutSections({
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Twitter
                   </a>
@@ -1196,7 +1196,7 @@ export default function DonutSections({
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--color-taupe)" }}
-                    className="hover:text-[--color-ink] transition-colors duration-200"
+                    className="hover:text-(--color-ink) transition-colors duration-200"
                   >
                     Pinterest
                   </a>

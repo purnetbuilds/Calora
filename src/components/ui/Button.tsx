@@ -49,7 +49,7 @@ export default function Button({
   const hoverClasses: Record<ButtonVariant, string> = {
     primary: "hover:opacity-90",
     outline:
-      "hover:bg-[--color-ink] hover:text-[--color-cream]",
+      "hover:bg-(--color-ink) hover:text-(--color-cream)",
     ghost: "hover:[color:var(--color-ink)]",
   };
 

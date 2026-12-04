@@ -103,7 +103,7 @@ export default function DonutLanding({
                 fontFamily: "var(--font-display)",
                 lineHeight: 1.05,
               }}
-              className="text-5xl lg:text-7xl font-light tracking-[-0.01em] text-[--color-ink]"
+              className="text-5xl lg:text-7xl font-light tracking-[-0.01em] text-(--color-ink)"
             >
               Where every bite is a choice.
             </h1>

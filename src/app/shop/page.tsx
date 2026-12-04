@@ -151,7 +151,7 @@ export default function ShopPage() {
                 cursor: "pointer",
                 letterSpacing: "0.05em",
               }}
-              className="uppercase hover:text-[--color-ink] transition-colors"
+              className="uppercase hover:text-(--color-ink) transition-colors"
             >
               Clear search
             </button>

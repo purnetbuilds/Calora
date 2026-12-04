@@ -140,14 +140,14 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
         {/* Panel */}
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg border border-[--color-border] overflow-hidden focus:outline-none [box-shadow:var(--shadow-lg)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.96] data-[state=closed]:zoom-out-[0.96] data-[state=open]:slide-in-from-top-[4px] data-[state=closed]:slide-out-to-top-[4px] duration-300"
+          className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg border border-(--color-border) overflow-hidden focus:outline-none [box-shadow:var(--shadow-lg)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.96] data-[state=closed]:zoom-out-[0.96] data-[state=open]:slide-in-from-top-[4px] data-[state=closed]:slide-out-to-top-[4px] duration-300"
           style={{ background: "var(--color-ivory)", borderRadius: "var(--radius-lg)" }}
         >
           {/* Progress bar */}
           {!completed && (
-            <div className="h-0.5 bg-[--color-bone] w-full overflow-hidden">
+            <div className="h-0.5 bg-(--color-bone) w-full overflow-hidden">
               <motion.div
-                className="h-full bg-[--color-ink] w-full"
+                className="h-full bg-(--color-ink) w-full"
                 style={{ transformOrigin: "left" }}
                 initial={{ scaleX: 1 / 3 }}
                 animate={{ scaleX: (step + 1) / 3 }}
@@ -159,7 +159,7 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
           {/* Close */}
           <Dialog.Close
             onClick={handleDismiss}
-            className="absolute top-4 right-4 z-10 p-1.5 hover:bg-[--color-bone] transition-colors duration-300 text-[--color-taupe]"
+            className="absolute top-4 right-4 z-10 p-1.5 hover:bg-(--color-bone) transition-colors duration-300 text-(--color-ink)/70"
           >
             <X size={16} />
           </Dialog.Close>
@@ -176,20 +176,20 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                 >
                   <div
                     style={{ fontFamily: "var(--font-serif)" }}
-                    className="text-4xl text-[--color-taupe]"
+                    className="text-4xl text-(--color-ink)/70"
                   >
                     ✦
                   </div>
                   <div>
                     <h3
                       style={{ fontFamily: "var(--font-display)" }}
-                      className="text-2xl font-light text-[--color-ink]"
+                      className="text-2xl font-light text-(--color-ink)"
                     >
                       You're all set.
                     </h3>
                     <p
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="text-[--color-taupe] mt-2 text-sm font-light leading-relaxed max-w-xs mx-auto"
+                      className="text-(--color-ink)/70 mt-2 text-sm font-light leading-relaxed max-w-xs mx-auto"
                     >
                       Your picks are saved — we'll personalise everything for you.
                     </p>
@@ -210,19 +210,19 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                   <div>
                     <p
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="text-[11px] text-[--color-taupe] tracking-[0.14em] uppercase mb-1.5"
+                      className="text-[11px] text-(--color-ink)/70 tracking-[0.14em] uppercase mb-1.5"
                     >
                       Step {step + 1} of 3
                     </p>
                     <Dialog.Title
                       style={{ fontFamily: "var(--font-display)" }}
-                      className="text-2xl font-light text-[--color-ink] leading-snug"
+                      className="text-2xl font-light text-(--color-ink) leading-snug"
                     >
                       {STEPS[step].title}
                     </Dialog.Title>
                     <p
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="text-sm font-light text-[--color-taupe] mt-1.5"
+                      className="text-sm font-light text-(--color-ink)/70 mt-1.5"
                     >
                       {STEPS[step].subtitle}
                     </p>
@@ -238,8 +238,8 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                           style={{ fontFamily: "var(--font-sans)" }}
                           className={`px-4 py-2 border text-xs font-medium transition-[background-color,border-color,color] duration-150 flex items-center gap-1.5 uppercase tracking-[0.08em] cursor-pointer active:scale-[0.97] rounded-[6px] ${
                             flavors.includes(f)
-                              ? "bg-[--color-ink] text-[--color-cream] border-[--color-ink]"
-                              : "bg-transparent text-[--color-ink] border-[--color-border] hover:border-[--color-ink]"
+                              ? "bg-(--color-ink) text-(--color-cream) border-(--color-ink)"
+                              : "bg-transparent text-(--color-ink) border-(--color-border) hover:border-(--color-ink)"
                           }`}
                         >
                           {flavors.includes(f) && <Check size={11} strokeWidth={3} />}
@@ -259,8 +259,8 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                           style={{ fontFamily: "var(--font-sans)" }}
                           className={`px-4 py-2 border text-xs font-medium transition-[background-color,border-color,color] duration-150 flex items-center gap-1.5 uppercase tracking-[0.08em] cursor-pointer active:scale-[0.97] rounded-[6px] ${
                             dietary.includes(d)
-                              ? "bg-[--color-ink] text-[--color-cream] border-[--color-ink]"
-                              : "bg-transparent text-[--color-ink] border-[--color-border] hover:border-[--color-ink]"
+                              ? "bg-(--color-ink) text-(--color-cream) border-(--color-ink)"
+                              : "bg-transparent text-(--color-ink) border-(--color-border) hover:border-(--color-ink)"
                           }`}
                         >
                           {dietary.includes(d) && <Check size={11} strokeWidth={3} />}
@@ -280,14 +280,14 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                           style={{ fontFamily: "var(--font-sans)" }}
                           className={`flex items-center gap-4 px-5 py-4 border text-left transition-[background-color,border-color] duration-150 cursor-pointer active:scale-[0.97] rounded-[6px] ${
                             occasion === o.label
-                              ? "bg-[--color-bone] border-[--color-ink] text-[--color-ink]"
-                              : "bg-transparent border-[--color-border] text-[--color-ink] hover:border-[--color-ink]"
+                              ? "bg-(--color-bone) border-(--color-ink) text-(--color-ink)"
+                              : "bg-transparent border-(--color-border) text-(--color-ink) hover:border-(--color-ink)"
                           }`}
                         >
                           <span className="text-xl leading-none">{o.emoji}</span>
                           <span className="text-xs uppercase tracking-[0.08em] font-medium">{o.label}</span>
                           {occasion === o.label && (
-                            <Check size={14} className="ml-auto text-[--color-ink]" strokeWidth={2.5} />
+                            <Check size={14} className="ml-auto text-(--color-ink)" strokeWidth={2.5} />
                           )}
                         </button>
                       ))}
@@ -295,12 +295,12 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                   )}
 
                   {/* Navigation */}
-                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-[--color-border]">
+                  <div className="flex items-center justify-between mt-auto pt-4 border-t border-(--color-border)">
                     {step > 0 ? (
                       <button
                         onClick={goBack}
                         style={{ fontFamily: "var(--font-sans)" }}
-                        className="text-xs text-[--color-taupe] uppercase tracking-[0.1em] hover:text-[--color-ink] transition-colors duration-300"
+                        className="text-xs text-(--color-ink)/70 uppercase tracking-[0.1em] hover:text-(--color-ink) transition-colors duration-300"
                       >
                         ← Back
                       </button>
@@ -313,7 +313,7 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                         onClick={goNext}
                         disabled={!canNext[step]}
                         style={{ fontFamily: "var(--font-sans)" }}
-                        className="flex items-center gap-1.5 px-6 py-2.5 bg-[--color-ink] text-[--color-cream] text-xs uppercase tracking-[0.1em] font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[--color-espresso] transition-[background-color] duration-200 cursor-pointer active:scale-[0.97] rounded-[6px]"
+                        className="flex items-center gap-1.5 px-6 py-2.5 bg-(--color-ink) text-(--color-cream) text-xs uppercase tracking-[0.1em] font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-(--color-espresso) transition-[background-color] duration-200 cursor-pointer active:scale-[0.97] rounded-[6px]"
                       >
                         Continue <ChevronRight size={14} />
                       </button>
@@ -322,7 +322,7 @@ export default function TasteProfileModal({ isOpen, onClose }: Props) {
                         onClick={handleComplete}
                         disabled={!canNext[2]}
                         style={{ fontFamily: "var(--font-sans)" }}
-                        className="flex items-center gap-1.5 px-6 py-2.5 bg-[--color-ink] text-[--color-cream] text-xs uppercase tracking-[0.1em] font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[--color-espresso] transition-[background-color] duration-200 cursor-pointer active:scale-[0.97] rounded-[6px]"
+                        className="flex items-center gap-1.5 px-6 py-2.5 bg-(--color-ink) text-(--color-cream) text-xs uppercase tracking-[0.1em] font-medium disabled:opacity-30 disabled:cursor-not-allowed hover:bg-(--color-espresso) transition-[background-color] duration-200 cursor-pointer active:scale-[0.97] rounded-[6px]"
                       >
                         Save preferences ✦
                       </button>

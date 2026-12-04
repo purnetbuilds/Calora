@@ -73,12 +73,12 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-            className="relative border border-[--color-border] [box-shadow:var(--shadow-lg)] w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row overflow-hidden"
+            className="relative border border-(--color-border) [box-shadow:var(--shadow-lg)] w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row overflow-hidden"
             style={{ background: "var(--color-ivory)", borderRadius: "var(--radius-lg)" }}
           >
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 p-2 text-[--color-taupe] hover:text-[--color-ink] transition-all duration-300 active:scale-[0.97]"
+              className="absolute top-4 right-4 z-10 p-2 text-(--color-ink)/70 hover:text-(--color-ink) transition-all duration-300 active:scale-[0.97]"
             >
               <X size={18} />
             </button>
@@ -88,13 +88,13 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
               <div>
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-xs uppercase tracking-[0.18em] text-[--color-taupe] mb-1"
+                  className="text-xs uppercase tracking-[0.18em] text-(--color-ink)/70 mb-1"
                 >
                   Get started
                 </p>
                 <h2
                   style={{ fontFamily: "var(--font-display)" }}
-                  className="text-3xl font-light text-[--color-ink]"
+                  className="text-3xl font-light text-(--color-ink)"
                 >
                   Get Your First Box
                 </h2>
@@ -109,7 +109,7 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                   <div key={field.name} className="flex flex-col gap-1.5">
                     <label
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="text-[11px] uppercase tracking-[0.1em] text-[--color-taupe]"
+                      className="text-[11px] uppercase tracking-[0.1em] text-(--color-ink)/70"
                     >
                       {field.label}
                     </label>
@@ -121,7 +121,7 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                       onChange={handleChange}
                       placeholder={field.placeholder}
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="w-full px-0 py-2 border-b border-[--color-border] bg-transparent outline-none text-sm text-[--color-ink] placeholder:text-[--color-taupe] font-light focus:border-[--color-ink] transition-colors duration-300"
+                      className="w-full px-0 py-2 border-b border-(--color-border) bg-transparent outline-none text-sm text-(--color-ink) placeholder:text-(--color-taupe) font-light focus:border-(--color-ink) transition-colors duration-300"
                     />
                   </div>
                 ))}
@@ -129,7 +129,7 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                 <div className="flex flex-col gap-1.5">
                   <label
                     style={{ fontFamily: "var(--font-sans)" }}
-                    className="text-[11px] uppercase tracking-[0.1em] text-[--color-taupe]"
+                    className="text-[11px] uppercase tracking-[0.1em] text-(--color-ink)/70"
                   >
                     Residential Address
                   </label>
@@ -141,7 +141,7 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                     rows={3}
                     placeholder="123 Sweet St, Apt 4B..."
                     style={{ fontFamily: "var(--font-sans)" }}
-                    className="w-full px-0 py-2 border-b border-[--color-border] bg-transparent outline-none text-sm text-[--color-ink] placeholder:text-[--color-taupe] font-light focus:border-[--color-ink] transition-colors duration-300 resize-none"
+                    className="w-full px-0 py-2 border-b border-(--color-border) bg-transparent outline-none text-sm text-(--color-ink) placeholder:text-(--color-taupe) font-light focus:border-(--color-ink) transition-colors duration-300 resize-none"
                   />
                 </div>
 
@@ -157,17 +157,17 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
             </div>
 
             {/* Right Side: Recommendations */}
-            <div className="w-full md:w-[380px] bg-[--color-bone] p-8 flex flex-col justify-center border-l border-[--color-border]">
+            <div className="w-full md:w-[380px] bg-(--color-bone) p-8 flex flex-col justify-center border-l border-(--color-border)">
               <div className="mb-6">
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-[11px] uppercase tracking-[0.14em] text-[--color-taupe] mb-1"
+                  className="text-[11px] uppercase tracking-[0.14em] text-(--color-ink)/70 mb-1"
                 >
                   Curated for you
                 </p>
                 <h3
                   style={{ fontFamily: "var(--font-display)" }}
-                  className="text-xl font-light text-[--color-ink]"
+                  className="text-xl font-light text-(--color-ink)"
                 >
                   Recommended
                 </h3>
@@ -177,7 +177,7 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                 <Slider {...settings}>
                   {RECOMMENDED_ITEMS.map((item) => (
                     <div key={item.id} className="px-2 outline-none">
-                      <div className="border border-[--color-border] overflow-hidden group" style={{ background: "var(--color-cream)", borderRadius: "var(--radius-sm)" }}>
+                      <div className="border border-(--color-border) overflow-hidden group" style={{ background: "var(--color-cream)", borderRadius: "var(--radius-sm)" }}>
                         <div className="aspect-square relative overflow-hidden">
                           <img
                             src={item.image}
@@ -188,13 +188,13 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                         <div className="p-3 text-center">
                           <h4
                             style={{ fontFamily: "var(--font-serif)" }}
-                            className="font-normal text-sm text-[--color-ink] truncate"
+                            className="font-normal text-sm text-(--color-ink) truncate"
                           >
                             {item.name}
                           </h4>
                           <p
                             style={{ fontFamily: "var(--font-serif)" }}
-                            className="text-sm font-medium text-[--color-ink] mt-0.5"
+                            className="text-sm font-medium text-(--color-ink) mt-0.5"
                           >
                             {item.price}
                           </p>
@@ -205,13 +205,13 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
                 </Slider>
               </div>
 
-              <div className="mt-auto border border-[--color-border] p-4" style={{ background: "var(--color-cream)", borderRadius: "var(--radius-base)" }}>
+              <div className="mt-auto border border-(--color-border) p-4" style={{ background: "var(--color-cream)", borderRadius: "var(--radius-base)" }}>
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-xs font-light text-[--color-taupe] leading-relaxed"
+                  className="text-xs font-light text-(--color-ink)/70 leading-relaxed"
                 >
                   — Add any of these to your first box after signup and get{" "}
-                  <span className="text-[--color-ink] font-medium">10% off</span> your first add-on.
+                  <span className="text-(--color-ink) font-medium">10% off</span> your first add-on.
                 </p>
               </div>
             </div>

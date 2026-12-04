@@ -125,12 +125,12 @@ function AISkeleton() {
   return (
     <div className="flex flex-col gap-2.5 animate-pulse pt-3">
       <div className="flex gap-1.5">
-        <div className="h-5 w-20 bg-[--color-bone]" />
-        <div className="h-5 w-16 bg-[--color-bone]" />
-        <div className="h-5 w-24 bg-[--color-bone]" />
+        <div className="h-5 w-20 bg-(--color-bone)" />
+        <div className="h-5 w-16 bg-(--color-bone)" />
+        <div className="h-5 w-24 bg-(--color-bone)" />
       </div>
-      <div className="h-2.5 bg-[--color-bone] w-4/5" />
-      <div className="h-2.5 bg-[--color-bone] w-3/5" />
+      <div className="h-2.5 bg-(--color-bone) w-4/5" />
+      <div className="h-2.5 bg-(--color-bone) w-3/5" />
     </div>
   );
 }
@@ -318,7 +318,7 @@ export default function ProductCard({
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
               >
-                <div className="pt-3 mt-1 border-t border-[--color-border] bg-[--color-bone] -mx-4 px-4 pb-3">
+                <div className="pt-3 mt-1 border-t border-(--color-border) bg-(--color-bone) -mx-4 px-4 pb-3">
                   {isStreaming && !aiData && <AISkeleton />}
 
                   {aiData && (
@@ -331,27 +331,27 @@ export default function ProductCard({
                       {/* Pairs with */}
                       <p
                         style={{ fontFamily: "var(--font-serif)" }}
-                        className="text-sm italic text-[--color-ink] leading-relaxed"
+                        className="text-sm italic text-(--color-ink) leading-relaxed"
                       >
                         Pairs well with {aiData.pairsWith}
                         {isStreaming && (
-                          <span className="inline-block w-1 h-3 bg-[--color-taupe] ml-0.5 cursor-blink" />
+                          <span className="inline-block w-1 h-3 bg-(--color-taupe) ml-0.5 cursor-blink" />
                         )}
                       </p>
 
                       {/* Best for */}
                       <p
                         style={{ fontFamily: "var(--font-sans)" }}
-                        className="text-[11px] text-[--color-taupe] leading-relaxed"
+                        className="text-[11px] text-(--color-ink)/70 leading-relaxed"
                       >
                         {aiData.bestFor}
                         {isStreaming && (
-                          <span className="inline-block w-1 h-3 bg-[--color-taupe] ml-0.5 cursor-blink" />
+                          <span className="inline-block w-1 h-3 bg-(--color-taupe) ml-0.5 cursor-blink" />
                         )}
                       </p>
 
                       {streamError && (
-                        <p className="text-[10px] text-[--color-taupe] italic">
+                        <p className="text-[10px] text-(--color-ink)/70 italic">
                           — {streamError}{" "}
                           <button
                             onClick={e => { e.stopPropagation(); cache.current = null; fetchAI(); }}
@@ -364,7 +364,7 @@ export default function ProductCard({
 
                       <p
                         style={{ fontFamily: "var(--font-sans)" }}
-                        className="text-[10px] italic text-[--color-taupe]"
+                        className="text-[10px] italic text-(--color-ink)/70"
                       >
                         AI-generated
                       </p>
@@ -373,7 +373,7 @@ export default function ProductCard({
 
                   {!aiData && streamError && (
                     <div className="py-2">
-                      <p style={{ fontFamily: "var(--font-sans)" }} className="text-xs text-[--color-taupe]">
+                      <p style={{ fontFamily: "var(--font-sans)" }} className="text-xs text-(--color-ink)/70">
                         Couldn't load flavor notes.{" "}
                         <button
                           onClick={e => { e.stopPropagation(); cache.current = null; fetchAI(); }}
@@ -404,7 +404,7 @@ export default function ProductCard({
               <button
                 onClick={toggleExpand}
                 style={{ fontFamily: "var(--font-sans)" }}
-                className="w-full flex items-center justify-center gap-1.5 text-[--color-taupe] hover:text-[--color-ink] transition-colors duration-200 active:scale-[0.97] rounded-[--radius-sm] py-1 text-xs"
+                className="w-full flex items-center justify-center gap-1.5 text-(--color-ink)/70 hover:text-(--color-ink) transition-colors duration-200 active:scale-[0.97] rounded-[--radius-sm] py-1 text-xs"
               >
                 <Sparkles size={11} />
                 {isExpanded ? "Collapse" : "✦ Explore flavors"}
