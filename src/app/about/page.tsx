@@ -74,25 +74,25 @@ export default function AboutPage() {
               <div className="flex flex-col gap-4">
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-sm font-light leading-relaxed text-[--color-taupe]"
+                  className="text-sm font-light leading-relaxed text-(--color-ink)/70"
                 >
                   Founded in 2021, Calora began as a small home kitchen with a passion for artisanal desserts. What started as weekend experiments in flavour and texture quickly became something neighbours, friends, and strangers kept coming back for.
                 </p>
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-sm font-light leading-relaxed text-[--color-taupe]"
+                  className="text-sm font-light leading-relaxed text-(--color-ink)/70"
                 >
                   We believe that great food carries memory — a slice of cake that brings back a birthday, a cookie that tastes like home. Every recipe we develop is guided by that belief: that the best dessert isn&rsquo;t just delicious, it&rsquo;s meaningful.
                 </p>
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-sm font-light leading-relaxed text-[--color-taupe]"
+                  className="text-sm font-light leading-relaxed text-(--color-ink)/70"
                 >
                   Today, Calora ships handcrafted desserts across the country, but the kitchen philosophy hasn&rsquo;t changed — small batches, quality ingredients, and an unwillingness to cut corners.
                 </p>
                 <p
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-sm font-light leading-relaxed text-[--color-taupe]"
+                  className="text-sm font-light leading-relaxed text-(--color-ink)/70"
                 >
                   What makes Calora different isn&rsquo;t just how we make things — it&rsquo;s what we choose not to use. Every recipe is calorie-counted, refined-sugar-reduced, and made without artificial anything. Not because we&rsquo;re a health food brand. Because we believe you shouldn&rsquo;t have to choose between eating well and eating beautifully.
                 </p>
@@ -158,7 +158,7 @@ export default function AboutPage() {
           </h2>
           <p
             style={{ fontFamily: "var(--font-sans)" }}
-            className="mt-4 text-sm font-light leading-relaxed text-[--color-ink] opacity-80"
+            className="mt-4 text-sm font-light leading-relaxed text-(--color-ink) opacity-80"
           >
             Every item is calorie-counted and crafted without artificial preservatives, refined sugars, or shortcuts. Because you deserve dessert that loves you back.
           </p>
@@ -175,7 +175,7 @@ export default function AboutPage() {
                 <li
                   key={item}
                   style={{ fontFamily: "var(--font-sans)" }}
-                  className="text-sm font-light text-[--color-ink] leading-relaxed"
+                  className="text-sm font-light text-(--color-ink) leading-relaxed"
                 >
                   {item}
                 </li>

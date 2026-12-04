@@ -228,11 +228,11 @@ export default function SmartSearch({ onChange }: Props) {
         <div
           className={`flex items-center border-b bg-transparent transition-all duration-300 ${
             isLoading
-              ? "border-[--color-taupe]"
-              : "border-[--color-ink] focus-within:border-[--color-ink]"
+              ? "border-(--color-taupe)"
+              : "border-(--color-ink) focus-within:border-(--color-ink)"
           }`}
         >
-          <span className={`pr-3 text-[--color-taupe] shrink-0 ${isLoading ? "animate-spin" : ""}`}>
+          <span className={`pr-3 text-(--color-ink)/70 shrink-0 ${isLoading ? "animate-spin" : ""}`}>
             <Sparkles size={15} />
           </span>
           <input
@@ -242,13 +242,13 @@ export default function SmartSearch({ onChange }: Props) {
             onChange={e => setQuery(e.target.value)}
             placeholder="Try 'chocolate under ₹400' or 'something vegan and fruity'…"
             style={{ fontFamily: "var(--font-sans)" }}
-            className="flex-1 py-3 bg-transparent outline-none text-sm text-[--color-ink] placeholder:text-[--color-taupe] font-light tracking-[0.02em]"
+            className="flex-1 py-3 bg-transparent outline-none text-sm text-(--color-ink) placeholder:text-(--color-taupe) font-light tracking-[0.02em]"
           />
           {query && (
             <button
               type="button"
               onClick={handleClear}
-              className="pl-3 text-[--color-taupe] hover:text-[--color-ink] transition-colors shrink-0"
+              className="pl-3 text-(--color-ink)/70 hover:text-(--color-ink) transition-colors shrink-0"
               aria-label="Clear search"
             >
               <X size={14} />
@@ -265,7 +265,7 @@ export default function SmartSearch({ onChange }: Props) {
               key={chip}
               onClick={() => handleChip(chip)}
               style={{ fontFamily: "var(--font-sans)" }}
-              className="px-3 py-1.5 border border-[--color-border] text-[11px] font-sans uppercase tracking-[0.1em] text-[--color-taupe] hover:border-[--color-ink] hover:text-[--color-ink] transition-all duration-150 cursor-pointer"
+              className="px-3 py-1.5 border border-(--color-border) text-[11px] font-sans uppercase tracking-[0.1em] text-(--color-ink)/70 hover:border-(--color-ink) hover:text-(--color-ink) transition-all duration-150 cursor-pointer"
             >
               {chip}
             </button>
@@ -277,7 +277,7 @@ export default function SmartSearch({ onChange }: Props) {
       {error && (
         <p
           style={{ fontFamily: "var(--font-sans)" }}
-          className="text-center text-xs text-[--color-taupe] max-w-xl mx-auto"
+          className="text-center text-xs text-(--color-ink)/70 max-w-xl mx-auto"
         >
           {error}{" "}
           <button
@@ -295,7 +295,7 @@ export default function SmartSearch({ onChange }: Props) {
           {resultMeta.isFallback ? (
             <p
               style={{ fontFamily: "var(--font-sans)" }}
-              className="text-xs text-[--color-taupe] text-center uppercase tracking-[0.14em]"
+              className="text-xs text-(--color-ink)/70 text-center uppercase tracking-[0.14em]"
             >
               No exact matches — here are some you might like anyway
             </p>
@@ -303,7 +303,7 @@ export default function SmartSearch({ onChange }: Props) {
             <>
               <span
                 style={{ fontFamily: "var(--font-sans)" }}
-                className="text-xs text-[--color-taupe] uppercase tracking-[0.14em]"
+                className="text-xs text-(--color-ink)/70 uppercase tracking-[0.14em]"
               >
                 {resultMeta.count} result{resultMeta.count !== 1 ? "s" : ""} found
               </span>
@@ -311,7 +311,7 @@ export default function SmartSearch({ onChange }: Props) {
                 <Tooltip.Root>
                   <Tooltip.Trigger asChild>
                     <button
-                      className="text-[--color-taupe] hover:text-[--color-ink] transition-colors"
+                      className="text-(--color-ink)/70 hover:text-(--color-ink) transition-colors"
                       aria-label="Why these results?"
                     >
                       <Info size={12} />
@@ -320,11 +320,11 @@ export default function SmartSearch({ onChange }: Props) {
                   <Tooltip.Portal>
                     <Tooltip.Content
                       style={{ fontFamily: "var(--font-sans)" }}
-                      className="z-50 bg-[--color-ink] text-[--color-cream] text-xs px-3 py-2 max-w-[220px] leading-relaxed"
+                      className="z-50 bg-(--color-ink) text-(--color-cream) text-xs px-3 py-2 max-w-[220px] leading-relaxed"
                       sideOffset={5}
                     >
                       Results are matched by our AI based on your query and taste profile.
-                      <Tooltip.Arrow className="fill-[--color-ink]" />
+                      <Tooltip.Arrow className="fill-(--color-ink)" />
                     </Tooltip.Content>
                   </Tooltip.Portal>
                 </Tooltip.Root>
