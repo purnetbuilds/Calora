@@ -74,3 +74,72 @@ export const CATEGORIES: Category[] = [
 export const ALL_PRODUCTS: (Product & { category: string })[] = CATEGORIES.flatMap(cat =>
   cat.products.map(p => ({ ...p, category: cat.title }))
 );
+
+/** Homepage featured pool (cycled via arrow pager in DonutSections). */
+export const FEATURED_PRODUCTS: Product[] = [
+  {
+    id: "red-velvet",
+    image:
+      "https://images.unsplash.com/photo-1761746350777-b86ae72e8f41?auto=format&fit=crop&w=1080&q=80",
+    name: "Red Velvet Supreme",
+    description:
+      "Classic red velvet cupcake with a keto-friendly cream cheese frosting.",
+    calories: 130,
+    price: 360,
+  },
+  {
+    id: "pistachio-mac",
+    image:
+      "https://images.unsplash.com/photo-1519734014-fec887b3d784?auto=format&fit=crop&w=1080&q=80",
+    name: "Pistachio Macaron",
+    description:
+      "Real ground pistachio shell and ganache. Delicate and nutty.",
+    calories: 70,
+    price: 240,
+  },
+  {
+    id: "blueberry-cheese",
+    image:
+      "https://images.unsplash.com/photo-1720586407185-c7651d7d0397?auto=format&fit=crop&w=1080&q=80",
+    name: "Blueberry Cheesecake",
+    description:
+      "Fresh blueberry compote swirled into vanilla bean cheesecake.",
+    calories: 220,
+    price: 540,
+  },
+  {
+    id: "mango-sorbet",
+    image:
+      "https://images.unsplash.com/photo-1561223463-8fd373e00087?auto=format&fit=crop&w=1080&q=80",
+    name: "Mango Sorbet",
+    description: "Pure mango puree frozen to refreshing perfection.",
+    calories: 90,
+    price: 440,
+  },
+  {
+    id: "salted-caramel",
+    image:
+      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1080&q=80",
+    name: "Salted Caramel Tart",
+    description: "Buttery pastry shell filled with rich golden caramel and flaky sea salt.",
+    calories: 180,
+    price: 480,
+  },
+  {
+    id: "rose-eclair",
+    image:
+      "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1080&q=80",
+    name: "Rose Petal Éclair",
+    description: "Choux pastry filled with rose cream and topped with a delicate glaze.",
+    calories: 150,
+    price: 320,
+  },
+];
+
+/**
+ * Every id that can end up in the cart, mapped to its product.
+ * Server-side pricing reads prices from here and never trusts the client.
+ */
+export const PRODUCTS_BY_ID: ReadonlyMap<string, Product> = new Map(
+  [...ALL_PRODUCTS, ...FEATURED_PRODUCTS].map((p) => [p.id, p] as const)
+);

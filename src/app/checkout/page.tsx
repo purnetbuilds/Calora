@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useCart } from "../context/CartContext";
-import { Trash2, Plus, Minus, CreditCard, Truck, MapPin } from "lucide-react";
+import { Trash2, Plus, Minus, ShieldCheck, Truck, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
+import { payWithRazorpay } from "../lib/razorpay";
 
 export default function CheckoutPage() {
   const { items, updateQuantity, removeFromCart, subtotal, clearCart } = useCart();
@@ -11,14 +12,44 @@ export default function CheckoutPage() {
 
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const handleCheckout = (e: React.FormEvent) => {
+  const handleCheckout = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isProcessing) return;
+    const form = new FormData(e.currentTarget);
+    const customerName = `${form.get("firstName") ?? ""} ${form.get("lastName") ?? ""}`.trim();
+
     setIsProcessing(true);
-    setTimeout(() => {
+    try {
+      const outcome = await payWithRazorpay({
+        items: items.map(({ id, quantity }) => ({ id, quantity })),
+        customerName,
+      });
+
+      switch (outcome.status) {
+        case "paid":
+          clearCart();
+          toast.success("Payment received — your order is placed!", {
+            description: `Payment ID: ${outcome.paymentId}`,
+          });
+          break;
+        case "demo":
+          // Payments not configured on this deployment: simulate, and say so plainly.
+          await new Promise((r) => setTimeout(r, 1200));
+          clearCart();
+          toast.success("Demo order placed — no payment taken", {
+            description: "Online payments aren't switched on for this site yet, so nothing was charged.",
+          });
+          break;
+        case "dismissed":
+          toast("Payment cancelled. Your cart is still here.");
+          break;
+        case "failed":
+          toast.error(outcome.message);
+          break;
+      }
+    } finally {
       setIsProcessing(false);
-      clearCart();
-      toast.success("Order placed successfully! Check your email for details.");
-    }, 2000);
+    }
   };
 
   if (items.length === 0) {
@@ -196,6 +227,7 @@ export default function CheckoutPage() {
                     <input
                       required
                       id={f.id}
+                      name={f.id}
                       type="text"
                       placeholder={f.placeholder}
                       style={{ fontFamily: "var(--font-sans)" }}
@@ -292,52 +324,14 @@ export default function CheckoutPage() {
                 </h2>
               </div>
 
-              <div className="p-6 border border-[--color-border] bg-[--color-ivory] flex flex-col gap-5">
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="cardNum"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                    className="text-[11px] uppercase tracking-[0.1em] text-[--color-taupe]"
-                  >
-                    Card Number
-                  </label>
-                  <div className="relative">
-                    <CreditCard className="absolute left-0 top-1/2 -translate-y-1/2 text-[--color-taupe]" size={15} />
-                    <input
-                      required
-                      id="cardNum"
-                      type="text"
-                      style={{ fontFamily: "var(--font-sans)" }}
-                      className="w-full pl-6 py-2 border-b border-[--color-border] bg-transparent outline-none text-sm text-[--color-ink] placeholder:text-[--color-taupe] font-light focus:border-[--color-ink] transition-colors duration-300"
-                      placeholder="0000 0000 0000 0000"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-5">
-                  {[
-                    { id: "expiry", label: "Expiry Date", placeholder: "MM/YY" },
-                    { id: "cvc", label: "CVC", placeholder: "123" },
-                  ].map(f => (
-                    <div key={f.id} className="flex flex-col gap-1.5">
-                      <label
-                        htmlFor={f.id}
-                        style={{ fontFamily: "var(--font-sans)" }}
-                        className="text-[11px] uppercase tracking-[0.1em] text-[--color-taupe]"
-                      >
-                        {f.label}
-                      </label>
-                      <input
-                        required
-                        id={f.id}
-                        type="text"
-                        placeholder={f.placeholder}
-                        style={{ fontFamily: "var(--font-sans)" }}
-                        className="px-0 py-2 border-b border-[--color-border] bg-transparent outline-none text-sm text-[--color-ink] placeholder:text-[--color-taupe] font-light focus:border-[--color-ink] transition-colors duration-300"
-                      />
-                    </div>
-                  ))}
-                </div>
+              <div className="p-6 border border-[--color-border] bg-[--color-ivory] flex items-start gap-3">
+                <ShieldCheck size={18} className="text-[--color-taupe] shrink-0 mt-0.5" />
+                <p
+                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="text-sm font-light text-[--color-ink]"
+                >
+                  Pay securely with Razorpay: UPI, cards, netbanking, wallets.
+                </p>
               </div>
             </section>
           </form>
@@ -378,7 +372,7 @@ export default function CheckoutPage() {
                 style={{ fontFamily: "var(--font-sans)" }}
                 className="w-full py-3 bg-[--color-ink] text-[--color-cream] text-xs uppercase tracking-[0.14em] font-medium border border-[--color-ink] hover:bg-[--color-cream] hover:text-[--color-ink] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
               >
-                {isProcessing ? "Processing..." : "Complete Order"}
+                {isProcessing ? "Processing..." : `Pay ₹${total.toFixed(2)}`}
               </button>
 
               <div className="flex items-center justify-center gap-2">
