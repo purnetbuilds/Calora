@@ -33,3 +33,7 @@ Thumbs.db
 *.tmp
 .cache/
 .vercel
+
+# Test output
+test-results/
+playwright-report/

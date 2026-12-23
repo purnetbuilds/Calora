@@ -1,0 +1,22 @@
+.checkout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, .85fr); gap: clamp(24px, 5vw, 80px); width: 100%; max-width: 1240px; margin: 0 auto; padding: 10px var(--edge) 50px; align-items: start; }
+.checkout h1 { margin-bottom: 12px; }
+.sample { min-height: 44px; margin-bottom: 14px; font-weight: 650; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { margin-bottom: 16px; font-weight: 700; }
+.field label { display: block; }
+.field input { display: block; width: 100%; min-height: 54px; margin-top: 6px; padding: 4px 16px 0; border: 2px solid transparent; border-radius: 16px; background: var(--cream); color: var(--wine); font: 600 17px var(--text); }
+.field input:focus { outline: 0; border-color: var(--wine); }
+.field input[aria-invalid] { border-color: #b4123f; }
+.err { display: block; padding-top: 5px; font-size: 15px; font-weight: 650; color: #a00f37; }
+.order { position: sticky; top: 90px; padding: 22px; border-radius: 26px; background: var(--cream); }
+.order h2 { font-size: 30px; margin-bottom: 6px; }
+.order dl { margin: 10px 0 0; }
+.order dl div { display: flex; justify-content: space-between; padding: 5px 0; }
+.order dd { font-weight: 700; }
+.order .total { font-size: 23px; font-weight: 750; padding: 8px 0 16px; }
+.problem:not(:empty) { margin-top: 12px; font-weight: 650; text-align: center; color: #a00f37; }
+.fine { margin-top: 12px; font-size: 15px; text-align: center; }
+@media (max-width: 860px) {
+  .checkout { display: block; padding: 4px 14px 24px; }
+  .order { position: static; margin: 14px -6px 0; }
+}

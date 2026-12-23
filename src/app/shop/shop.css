@@ -1,0 +1,73 @@
+.shop { display: flex; flex-direction: column; }
+.intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; padding: 6px var(--edge) 18px; }
+.tins { flex: 1; display: flex; gap: 10px; padding: 0 14px 14px; min-height: 560px; }
+.tile { position: relative; scroll-margin-top: 82px; flex: 1 1 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; padding: 20px 18px 18px; color: var(--ink); background: radial-gradient(120% 90% at 25% 5%, var(--a), var(--b) 78%); isolation: isolate; }
+.tile h2 { font-size: clamp(25px, 2.25vw, 36px); line-height: .95; color: var(--title); }
+.tile h2 span { display: block; width: max-content; }
+/* The whole tile opens; the + sits above this layer. */
+.open-it { display: block; width: 100%; text-align: left; }
+.open-it::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 26px; }
+.open-it:focus-visible { outline: 0; }
+.open-it:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -6px; }
+.stand { flex: 1; display: grid; place-items: center; min-height: 0; padding: 14px 0; }
+.stand, .tile h2 { transition: opacity .25s; }
+.tile .tin { width: min(100%, 340px); }
+.loose { position: absolute; object-fit: contain; filter: drop-shadow(3px 8px 7px rgb(30 4 10 / .35)); transition: transform .5s var(--spring), opacity .2s; }
+.l1 { width: 40%; height: 40%; left: -9%; top: 72%; transform: rotate(-12deg); }
+.l2 { width: 28%; height: 28%; left: 76%; top: -15%; transform: rotate(18deg); }
+/* A plain lid waits out of sight and closes over tins that don't fit. */
+.tile .lid { opacity: 0; transform: translate(34%, -26%) rotate(50deg) scale(1.08); transition: transform .45s cubic-bezier(.2, .9, .3, 1.1), opacity .16s; }
+.info { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; }
+.per { position: relative; z-index: 1; font-size: 15.5px; font-weight: 600; line-height: 1.25; margin-bottom: 2px; }
+.price { white-space: nowrap; font-size: 25px; font-weight: 750; line-height: 1; padding-top: 4px; }
+.why { font-weight: 700; padding: 3px 0 10px; }
+.more { position: relative; z-index: 2; pointer-events: none; }
+.kinds { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 14.5px; font-weight: 600; line-height: 1.15; }
+.kinds img { display: block; width: 46px; aspect-ratio: 1; object-fit: contain; margin: 0 auto 6px; }
+/* Three groups when open: what it is, what's inside, then the facts and price under a thin line. */
+.line { font-size: 17px; margin-top: 7px; }
+.facts { padding-top: 15px; border-top: 1.5px solid color-mix(in srgb, currentColor 28%, transparent); font-size: 18px; font-weight: 750; }
+.tile.is-open .per { font-weight: 500; margin: 3px 0 14px; }
+.tile.is-open .price { font-size: 31px; }
+.tile.is-open { flex-grow: 2.5; }
+/* Open, the tin leads: the kinds are small labels and nothing lies loose beside it. */
+.tile.is-open .tin { width: min(72%, 360px, 30dvh); }
+.tile.is-open .loose { display: none; }
+.tile.out .stand, .tile.out h2 { opacity: .42; }
+.tile.out .lid { transform: none; opacity: 1; }
+.tile.out .loose { opacity: 0; transform: translate(0, -20%) scale(.3); }
+
+::view-transition-group(*) { animation-duration: .36s; animation-timing-function: cubic-bezier(.2, .85, .25, 1); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: none; object-position: 0 0; overflow: clip; }
+
+@media (hover: hover) {
+  .tile:not(.out, .is-open):hover .in img { transform: rotate(22deg); }
+  .tile:not(.out, .is-open):hover .l1 { transform: translate(-7%, -10%) rotate(-30deg) scale(1.1); }
+  .tile:not(.out, .is-open):hover .l2 { transform: translate(-10%, -22%) rotate(44deg) scale(1.12); }
+}
+@media (max-width: 860px) {
+  .intro { padding: 4px 14px 14px; gap: 12px; }
+  .intro h1 { width: 100%; }
+  .shop .chip { padding: 3px 15px 0; }
+  .tins { flex: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; grid-auto-rows: minmax(248px, auto); gap: 8px; padding: 0 8px 16px; min-height: 0; }
+  .tile { padding: 14px 11px 11px; border-radius: 22px; }
+  .open-it::after { border-radius: 22px; }
+  .tile h2 { font-size: clamp(21px, 6.2vw, 26px); }
+  .stand { padding: 10px 0 12px; }
+  .tile .tin { width: 86%; max-width: 200px; }
+  .loose { display: none; }
+  .price { font-size: 20px; letter-spacing: -.02em; }
+  .tile .step button { width: 44px; height: 44px; }
+  .tile .step i { min-width: 12px; }
+  .info { gap: 6px; min-height: 44px; flex-wrap: wrap; }
+  .per { font-size: 14px; letter-spacing: -.01em; }
+  .tile.is-open { grid-column: 1 / -1; }
+  .tile.is-open h2 { font-size: 36px; }
+  .tile.is-open h2 span { display: inline; }
+  .tile.is-open .tin { width: 70%; max-width: 290px; }
+  /* The fifth tin has a row to itself, so it lies on its side. */
+  .tins:not(:has(.is-open)) .tile:last-child { grid-column: 1 / -1; min-height: 200px; }
+  .tins:not(:has(.is-open)) .tile:last-child .stand { position: absolute; inset: 0 0 0 42%; padding: 0; }
+  .tins:not(:has(.is-open)) .tile:last-child .per, .tins:not(:has(.is-open)) .tile:last-child .why { margin-top: auto; }
+  .tins:not(:has(.is-open)) .tile:last-child .tin { width: 80%; max-width: 190px; }
+}
