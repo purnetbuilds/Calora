@@ -1,135 +1,48 @@
 # Calora
 
-A premium gourmet dessert e-commerce platform built with React and Tailwind CSS.
+A dessert shop for people who are usually handed the fruit plate. Five cookie tins, each clear about nuts, dairy and gluten.
 
-## Features
+It is a portfolio project. The shop works from start to finish, and unless payment keys are added, orders are practice ones and nobody is charged.
 
-- **Modern Landing Page**: High-quality photography showcasing gourmet desserts
-- **Product Shop**: Browse and select from a curated collection of artisanal desserts
-- **Subscription Service**: Monthly dessert box subscriptions
-- **Shopping Cart**: Full cart functionality with checkout process
-- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- **Indian Rupee Support**: Complete currency integration with ₹ throughout
+## What's in it
 
-## Tech Stack
+| Page | What it does |
+| --- | --- |
+| Home | One tin that opens as you scroll. Each flick after that brings the next flavor. |
+| Shop | All five tins, open. Add one straight away, press a tin for its cookies, or leave out nuts, dairy or gluten. |
+| Plans | One tin a month: a favorite, or a surprise that skips what you can't eat. |
+| About | Why Calora exists, and which tins fit which diet. |
+| Checkout and Orders | A short form, the tins being sealed, then their progress. |
 
-- **Framework**: React 18.3 with React Router for navigation
-- **Styling**: Tailwind CSS v4
-- **UI Components**: Radix UI primitives with shadcn/ui
-- **Build Tool**: Vite
-- **Icons**: Lucide React
-- **Animations**: Motion (Framer Motion)
-- **Additional Libraries**: Material UI, React Hook Form, Recharts
+## Run it
 
-## Project Structure
+Needs Node 20 or newer.
 
-```
-src/
-├── app/
-│   ├── components/     # React components
-│   │   ├── ui/        # shadcn/ui components
-│   │   ├── DonutLanding.tsx
-│   │   ├── DonutSections.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── ProductCard.tsx
-│   │   └── SubscriptionModal.tsx
-│   ├── context/       # React Context providers
-│   ├── shop/          # Shop page
-│   ├── checkout/      # Checkout flow
-│   └── App.tsx        # Main application component
-├── styles/            # CSS styles
-└── imports/           # Figma-imported assets
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v18 or higher)
-- pnpm package manager
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/purnetm/Calora.git
-cd Calora
+npm install
+npm run dev        # http://localhost:5173
+npm test           # rules: prices, allergens, cart, orders
+npm run test:e2e   # every page in Chrome and Safari
 ```
 
-2. Install dependencies:
-```bash
-pnpm install
-```
+No keys are needed. `.env.example` lists the optional ones for Razorpay payments and an order database.
 
-3. Start the development server:
-```bash
-pnpm run dev
-```
-
-4. Open your browser and navigate to `http://localhost:5173`
-
-## Key Components
-
-- **DonutLanding**: Hero section with featured desserts and call-to-action
-- **DonutSections**: Feature highlights (plant-based, guilt-free, gourmet)
-- **Navbar**: Navigation with cart integration
-- **ProductCard**: Reusable product display component
-- **SubscriptionModal**: Subscription plan selection
-- **CartContext**: Global cart state management
-
-## Design Philosophy
-
-Calora emphasizes:
-- Clean, minimal aesthetics
-- High-quality product photography
-- Intuitive user experience
-- Mobile-first responsive design
-- Accessibility compliance
-
-## AI Features
-
-Calora includes three AI-powered features built on the [Anthropic Claude API](https://www.anthropic.com/) (`claude-sonnet-4-20250514`). All calls run directly from the browser — no backend required.
-
-### Environment Variable
-
-Create a `.env.local` file at the project root:
+## Where things are
 
 ```
-VITE_ANTHROPIC_API_KEY=your_key_here
+src/app/
+  data/tins.ts       the five tins: names, colors, cookies, pictures
+  data/products.ts   prices and allergens; the server checks every order against it
+  home/tinStage.ts   Home's motion
+  shop, plans, about, checkout, orders
+  ui/                header, Goodies (the cart), tins, buttons
+  lib/               cart, orders, brand mark, motion helpers
+api/                 orders and Razorpay, run by Vercel
+public/tins/         pictures
 ```
 
-> ⚠️ The `VITE_` prefix exposes the key client-side. Fine for local dev; use a server-side proxy before deploying to production.
+To change a price, edit `data/products.ts`. To add a tin, add it there and in `data/tins.ts`; `npm test` says what is missing.
 
----
+## Built with
 
-### 1. Taste Profile Onboarding
-
-A 3-step modal that learns the user's flavor affinities, dietary preferences, and visit occasion. Auto-triggers on first visit to `/shop` (1.5 s delay). Profile is stored in `localStorage` under the key `calora_taste_profile` and used to personalise search results.
-
-- **Files:** `src/app/components/TasteProfileModal.tsx`
-- Accessible via the **Set Taste Preferences** / **Update Preferences** button in the shop header at any time.
-
-### 2. Smart AI Search
-
-A natural-language search bar that accepts queries like *"chocolate under ₹400"* or *"something vegan and fruity"*. Sends the full product catalog + the user's taste profile to Claude, which returns a ranked list of matching product IDs.
-
-- **Files:** `src/app/components/SmartSearch.tsx`
-- Integrated at the top of `/shop`. Includes suggestion chips, a "Why these results?" tooltip, and a graceful fallback when no exact matches exist.
-
-### 3. AI-Generated Product Descriptions (Streaming)
-
-Each product card has a **✦ Explore flavors** button that expands the card and streams a Claude-generated flavor profile — emoji flavor tags, a pairing suggestion, and a "best for" occasion note. Results are cached per card instance (in a React ref) so re-opening never re-calls the API.
-
-- **Files:** `src/app/components/ProductCard.tsx`
-- Stream errors show partial content + a "Try again?" link. All AI-generated content is labelled *AI-generated* in muted italic.
-
----
-
-## License
-
-This project uses components from shadcn/ui under MIT license.
-Images from Unsplash used under Unsplash license.
-
----
-
-Built with ❤️ using Figma Make and Claude Code
+React, React Router, Vite and plain CSS. The motion is written by hand, with no animation library. Tests use Vitest and Playwright.

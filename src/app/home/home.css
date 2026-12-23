@@ -1,0 +1,99 @@
+/* Home fills the screen and never scrolls; tinStage.ts sets sizes and positions. Ids keep these rules on Home. */
+#h-stage { position: relative; height: 100dvh; overflow: hidden; color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; transition: color .35s; font-size: 17px; }
+#h-stage > * { position: absolute; }
+#h-bg, #h-wash { inset: 0; }
+#h-wash { will-change: clip-path; }
+#h-goo { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.home-bar { inset: 0 0 auto; z-index: 9; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, 3vw, 44px); }
+.home-bar #bag { background: var(--cream); color: #3a0a18; }
+
+#h-stage h1 { z-index: 1; margin: 0; font: 400 100px/.9 var(--display); letter-spacing: -.025em; transform-origin: 0 0; pointer-events: none; color: var(--title); transition: color .2s; }
+#h-stage h1 span { display: block; overflow: hidden; padding: .06em .08em .2em; margin: -.06em -.08em -.2em; white-space: nowrap; }
+#h-stage h1 span + span { padding-left: .5em; }
+#h-stage h1 i { display: block; font-style: normal; will-change: transform; }
+
+#h-tin { z-index: 4; border-radius: 50%; will-change: transform; touch-action: none; }
+#h-tin > * { position: absolute; inset: 0; pointer-events: none; }
+#h-tin svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#h-base { border-radius: 50%; background: url(/tins/tin-base.webp) center / 100%; box-shadow: 26px 34px 60px rgb(30 4 10 / .38), 8px 10px 16px rgb(30 4 10 / .3); }
+#h-tin > #h-inside { inset: 2.9%; border-radius: 50%; }
+#h-inside img { display: block; width: 100%; height: 100%; }
+#h-inside::after { content: ""; will-change: transform; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 14px 18px 30px rgb(20 6 2 / .7), inset 0 0 12px 3px rgb(20 6 2 / .75); }
+#h-metal { border-radius: 50%; background: center / 100%; box-shadow: -10px -6px 34px rgb(30 4 10 / .42), 10px 16px 34px rgb(30 4 10 / .36); }
+#h-lid, #h-metal, #h-face { will-change: transform; }
+#h-lid > * { position: absolute; inset: 0; }
+#h-shine { border-radius: 50%; background: radial-gradient(circle at var(--sx, 30%) var(--sy, 20%), rgb(255 255 255 / .5), transparent 42%); }
+
+.bit { left: 0; top: 0; pointer-events: none; will-change: transform; }
+.bit img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lay { position: absolute; inset: 0; }
+#h-near, #h-pop { inset: 0; overflow: hidden; pointer-events: none; }
+#h-near { z-index: 7; }
+#h-pop { z-index: 8; }
+#h-near img, #h-pop img { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+
+#h-say { z-index: 8; }
+#h-say p { margin: 0 0 18px; font-size: clamp(17px, 1.4vw, 21px); font-weight: 600; line-height: 1.16; text-wrap: balance; }
+#h-badge { z-index: 7; transform: rotate(-12deg); width: 92px; height: 92px; display: grid; place-items: center; text-align: center; font: 400 21px/.95 var(--display); pointer-events: none; }
+#h-badge svg { position: absolute; inset: 0; overflow: visible; filter: drop-shadow(0 3px 5px rgb(30 4 10 / .35)); }
+#h-badge b { position: relative; font-weight: 400; width: min-content; }
+#h-hello { left: 0; right: 0; top: clamp(92px, 14%, 150px); padding: 0 6vw; text-align: center; font: 400 clamp(38px, 5.4vw, 92px)/.98 var(--display); letter-spacing: -.025em; text-wrap: balance; pointer-events: none; }
+#h-cue { z-index: 8; left: 50%; top: 39%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 12px 20px 10px; border-radius: 99px; background: #2b0710; color: var(--cream); font-weight: 700; white-space: nowrap; pointer-events: none; }
+#h-cue svg { animation: nudge 1.5s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(5px); } }
+.by-touch { display: none; }
+@media (pointer: coarse) {
+  #h-cue svg { rotate: 180deg; }
+  .by-touch { display: inline; }
+  .by-mouse { display: none; }
+}
+
+/* Five small tins to jump between flavors. The chosen one is open. */
+#h-rail { z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: -151px; }
+#h-rail button { position: relative; width: 46px; height: 46px; border-radius: 50%; touch-action: none; transition: margin .4s cubic-bezier(.2, 1, .4, 1); }
+#h-rail .mini, #h-rail .mini > * { position: absolute; inset: 0; border-radius: 50%; transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+#h-rail .mini { transform: scale(.7); }
+#h-rail .mb { background: url(/tins/tin-base.webp) center / 100%; box-shadow: 0 4px 8px rgb(30 4 10 / .4); }
+#h-rail .mini > .mc { inset: 7%; transform: scale(.8); }
+#h-rail .mc img { display: block; width: 100%; height: 100%; }
+#h-rail .ml { background: center / 100%; box-shadow: 0 1px 4px rgb(30 4 10 / .35); }
+#h-rail .ml svg { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; }
+#h-rail em { position: absolute; right: calc(100% + 8px); top: 50%; border-radius: 99px; padding: 8px 14px 9px; background: var(--cream); color: #2b0710; font: 700 14px/1 var(--text); white-space: nowrap; opacity: 0; transform: translate(8px, -50%); transition: transform .2s, opacity .15s; pointer-events: none; }
+#h-rail [aria-pressed=true] { margin: 20px 0; }
+#h-rail [aria-pressed=true] .mini { transform: scale(1.62); }
+#h-rail [aria-pressed=true] .ml { transform: translate(42%, 13%) rotate(38deg); }
+#h-rail [aria-pressed=true] .ml svg { opacity: 1; }
+#h-rail [aria-pressed=true] .mc { transform: translate(-14%, -5%) scale(1.04); }
+#h-rail [aria-pressed=false]:focus-visible .mini { transform: scale(.95); }
+#h-rail [aria-pressed=false]:focus-visible em { opacity: 1; transform: translate(0, -50%); }
+@media (hover: hover) {
+  #h-rail [aria-pressed=false]:hover .mini { transform: scale(.95); }
+  #h-rail [aria-pressed=false]:hover em { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* Taller than wide: phones and upright tablets. Matches `tall` in tinStage.ts. */
+@media (max-aspect-ratio: 1/1) {
+  .home-bar #bag { display: none; }
+  .home-bar .links { gap: 20px; }
+  .home-bar .logo svg { width: 94px; }
+  #h-rail { flex-direction: row; margin-top: 0; padding: 9px 12px; border-radius: 99px; background: var(--cream); left: 50% !important; transform: translateX(-50%); }
+  #h-rail [aria-pressed=true] { margin: 0 8px; }
+  #h-rail [aria-pressed=true] .mini { transform: scale(1.18); }
+  #h-rail [aria-pressed=true] .ml { transform: translate(10%, -54%) rotate(38deg); }
+  #h-rail [aria-pressed=true] .mc { transform: translate(0, 8%) scale(1.04); }
+  #h-rail em { display: none; }
+  #h-hello { top: 104px; }
+  #h-cue { top: 38.5%; }
+  #h-say .pill { display: none; }
+  #h-say p { margin: 0; font-size: 16.5px; line-height: 1.2; }
+  #h-badge { width: 78px; height: 78px; font-size: 15.5px; }
+}
+
+/* A phone held sideways: little height, so the small tins shrink and the greeting stays clear of them. */
+@media (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .home-bar { padding-top: 8px; }
+  #h-hello { top: 66px; padding: 0 15vw; font-size: 28px; }
+  #h-rail { top: 58% !important; right: 30px !important; scale: .78; }
+  #h-badge { width: 70px; height: 70px; }
+}

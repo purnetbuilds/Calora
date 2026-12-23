@@ -1,0 +1,45 @@
+.plans { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: 620px; margin: 0 14px 14px; border-radius: 26px; color: var(--ink); background: var(--bg); overflow: hidden; isolation: isolate; }
+.flood { position: absolute; inset: 0; z-index: -1; }
+.plans form { align-self: center; padding: 34px 0 34px clamp(20px, 3.4vw, 56px); max-width: 600px; }
+.plans h1 { font-size: clamp(38px, 5vw, 74px); line-height: .95; color: var(--title); }
+.plans legend { padding: 0; font-weight: 700; margin-bottom: 10px; }
+.sub { font-size: 18px; max-width: 34ch; margin: 16px 0 24px; min-height: 2.7em; }
+.picks { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.picks label { position: relative; cursor: pointer; }
+.picks input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picks span { display: grid; place-items: center; border-radius: 99px; transition: transform .25s var(--spring), box-shadow .15s; }
+.picks .any span { min-height: 58px; padding: 3px 22px 0; background: var(--cream); color: var(--wine); font-weight: 700; }
+.picks .one span { width: 58px; height: 58px; background: url(/tins/tin-base.webp) center / 100%; }
+.picks .one img { width: 94%; height: 94%; border-radius: 50%; }
+.picks input:checked + span { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink); }
+.picks input:active + span { transform: scale(.92); }
+.picks input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 8px; }
+.never { margin-top: 20px; }
+.never.off { visibility: hidden; }
+.plans .chip[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
+.go .step { margin: 0; }
+.cost { font-size: 30px; font-weight: 750; line-height: 1; }
+.cost small { font-size: 16.5px; font-weight: 650; }
+.go .pill { min-height: 56px; padding: 3px 32px 0; font-size: 18px; }
+.note { margin-top: 14px; font-size: 15.5px; }
+.big { position: relative; }
+.big .tin { position: absolute; width: min(47vw, 700px, 88dvh); left: 11%; top: 50%; translate: 0 -50%; }
+.big .in img { transition: none; }
+.big .lid { will-change: transform; }
+@media (max-width: 860px) {
+  .plans { display: flex; flex-direction: column-reverse; justify-content: flex-end; margin: 0 8px 8px; min-height: 0; }
+  .plans form { align-self: stretch; max-width: none; padding: 18px 16px 20px; }
+  .plans h1 { font-size: clamp(36px, 10.5vw, 46px); }
+  .big { height: min(62vw, 270px); flex: none; }
+  .big .tin { width: min(54vw, 236px); left: 50%; top: auto; bottom: 0; translate: -50% 0; }
+  .sub { font-size: 16.5px; margin: 9px 0 15px; }
+  .picks { gap: 8px; }
+  .picks .any { width: 100%; }
+  .picks .any span { min-height: 50px; }
+  .picks .one span { width: 52px; height: 52px; }
+  .never { margin-top: 14px; }
+  .go { margin-top: 18px; }
+  .go .pill { width: 100%; }
+  .cost { margin-left: auto; }
+}

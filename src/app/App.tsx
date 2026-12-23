@@ -1,76 +1,54 @@
-import React, { useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Toaster } from "sonner";
+import { Suspense, useEffect, useLayoutEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { CartProvider } from "./context/CartContext";
-import Navbar from "./components/Navbar";
-import DonutLanding from "./components/DonutLanding";
-import DonutSections from "./components/DonutSections";
-import CheckoutPage from "./checkout/page";
-import ShopPage from "./shop/page";
-import AboutPage from "./about/page";
-import OrdersPage from "./orders/page";
-import OrderDetailPage from "./orders/detail";
-import SubscriptionModal from "./components/SubscriptionModal"; // Import here
-import { useEffect } from "react";
+import Home from "./home/Home";
+import { keepPlaceOnReload } from "./lib/keepPlace";
+import { fetchPagesSoon, page } from "./lib/pages";
+import { GoodiesProvider } from "./ui/Goodies";
+import Header from "./ui/Header";
 
-function Home({ onOpenModal }: { onOpenModal: () => void }) {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash) {
-      // Use requestAnimationFrame for smoother and more reliable execution after render
-      requestAnimationFrame(() => {
-        const element = document.getElementById(location.hash.substring(1));
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    } else {
-        window.scrollTo(0,0);
-    }
-  }, [location]);
-
-  return (
-    <div className="flex flex-col">
-      <DonutLanding onOpenModal={onOpenModal} />
-      <DonutSections onOpenModal={onOpenModal} />
-    </div>
-  );
-}
+// Home is the front door, so the other pages download after it.
+const ShopPage = page(() => import("./shop/page"));
+const PlansPage = page(() => import("./plans/page"));
+const AboutPage = page(() => import("./about/page"));
+const CheckoutPage = page(() => import("./checkout/page"));
+const OrdersPage = page(() => import("./orders/page"));
+const OrderDetailPage = page(() => import("./orders/detail"));
+const NotFoundPage = page(() => import("./notfound/page"));
 
 function ScrollToTop() {
-    const { pathname } = useLocation();
-    
-    useEffect(() => {
-        if (!window.location.hash) {
-            window.scrollTo(0, 0);
-        }
-    }, [pathname]);
-    
-    return null;
+  const { pathname } = useLocation();
+  const navigation = useNavigationType();
+  useLayoutEffect(keepPlaceOnReload, []);
+  useEffect(fetchPagesSoon, []);
+  useEffect(() => {
+    if (!window.location.hash && navigation !== "POP") window.scrollTo(0, 0);
+  }, [pathname, navigation]);
+  return null;
 }
 
-export default function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const Bar = () => (useLocation().pathname === "/" ? null : <Header />);
 
+export default function App() {
   return (
     <CartProvider>
       <BrowserRouter>
-        <ScrollToTop />
-        <div className="min-h-screen w-full bg-[--color-cream] flex flex-col text-[--color-ink]">
-          <Navbar />
-          <div className="h-16 shrink-0" aria-hidden="true" />
-          <Routes>
-            <Route path="/" element={<Home onOpenModal={() => setIsModalOpen(true)} />} />
-            <Route path="/shop" element={<ShopPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/orders" element={<OrdersPage />} />
-            <Route path="/orders/:id" element={<OrderDetailPage />} />
-          </Routes>
-          <SubscriptionModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-          <Toaster position="bottom-right" theme="light" closeButton richColors />
-        </div>
+        <GoodiesProvider>
+          <ScrollToTop />
+          <Bar />
+          <Suspense fallback={<main />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/shop" element={<ShopPage />} />
+              <Route path="/plans" element={<PlansPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/orders" element={<OrdersPage />} />
+              <Route path="/orders/:id" element={<OrderDetailPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </GoodiesProvider>
       </BrowserRouter>
     </CartProvider>
   );
