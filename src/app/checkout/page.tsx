@@ -97,7 +97,12 @@ export default function CheckoutPage() {
     <main className="checkout">
       <form id="checkout" noValidate onSubmit={submit}>
         <h1 ref={heading}>Where to?</h1>
-        <button type="button" className="sample" onClick={() => { setForm(SAMPLE); setTouched({}); }}>Just looking? Use sample details</button>
+        {(!PAYMENTS_ON || monthly) && (
+          <div className="sample">
+            <p role="status">{form === SAMPLE ? "Filled in with a made-up address." : "This is a demo shop, so no real details needed."}</p>
+            <button type="button" className="pill" onClick={() => { setForm(form === SAMPLE ? EMPTY : SAMPLE); setTouched({}); }}>{form === SAMPLE ? "Clear" : "Fill it for me"}</button>
+          </div>
+        )}
         <div className="pair">{input(field("firstName"))}{input(field("lastName"))}</div>
         {input(field("phone"))}
         {input(field("email"))}

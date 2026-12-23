@@ -22,7 +22,7 @@ for (const viewport of [DESKTOP, PHONE, SMALL])
     await expect(page.getByRole("heading", { name: "Every month" })).toBeVisible();
     await expect(page.getByText("2 tins, no nuts or dairy")).toBeVisible();
     await page.reload(); // The choice survives.
-    await page.getByRole("button", { name: /sample details/ }).click();
+    await page.getByRole("button", { name: "Fill it for me" }).click();
     await page.getByRole("button", { name: "Start for ₹1,300" }).click();
     await expect(page.getByRole("heading", { name: "Your first tin is sealed" })).toBeVisible();
     await expect(page.locator(".receipt")).toContainText(/starting with (Matcha Crinkle|Lemon Star)/);

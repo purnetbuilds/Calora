@@ -44,10 +44,20 @@ for (const viewport of [DESKTOP, PHONE, SMALL])
     fine();
   });
 
+test("the demo strip fills the form and clears it again", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("calora_cart_v1", '[{"id":"tin-lemon","quantity":1}]'));
+  await page.goto("/checkout");
+  await page.getByRole("button", { name: "Fill it for me" }).click();
+  await expect(page.getByLabel("City")).toHaveValue("Mumbai");
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
+  await expect(page.getByLabel("City")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Fill it for me" })).toBeVisible();
+});
+
 test("the lids drop once, and not again on reload", async ({ page }) => {
   await fillCart(page, { "tin-choc": 1 });
   await page.goto("/checkout");
-  await page.getByRole("button", { name: /sample details/ }).click();
+  await page.getByRole("button", { name: "Fill it for me" }).click();
   await page.getByRole("button", { name: /^Pay/ }).click();
   await expect(page.locator(".sealed-tin")).toBeVisible();
   const dropping = () => page.locator(".sealed-tin .lid").evaluate((e) => e.getAnimations().length);
@@ -62,7 +72,7 @@ test("a failed payment says so and keeps the tins", async ({ page }) => {
   await fillCart(page, { "tin-choc": 1 });
   await page.route("**/api/orders", (r) => r.fulfill({ status: 502, json: { message: "Could not start payment. Please try again." } }));
   await page.goto("/checkout");
-  await page.getByRole("button", { name: /sample details/ }).click();
+  await page.getByRole("button", { name: "Fill it for me" }).click();
   await page.getByRole("button", { name: /^Pay/ }).click();
   await expect(page.getByRole("alert")).toHaveText("Could not start payment. Please try again.");
   await expect(page.locator("#bag")).toHaveAccessibleName("Goodies, 1 tin");

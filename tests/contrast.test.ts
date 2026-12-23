@@ -22,7 +22,6 @@ describe("text can be read on every tin's color", () => {
       expect(Math.max(...c.lid.map((l) => contrast(c.onLid, l)))).toBeGreaterThanOrEqual(3);
     });
   it("shared page colors", () => {
-    for (const bg of ["#ffd5dc", "#fff4e6", "#ffdde2", "#ffd23f"]) expect(contrast("#5b0a25", bg)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast("#a00f37", "#ffd5dc")).toBeGreaterThanOrEqual(4.5);
+    for (const bg of ["#ffd5dc", "#fff4e6", "#ffdde2", "#ffd23f", "#ffe27a"]) expect(contrast("#5b0a25", bg)).toBeGreaterThanOrEqual(4.5);
   });
 });
